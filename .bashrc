@@ -1,3 +1,5 @@
+export PATH=$PATH:$HOME/.local/bin
+
 [ -f ~/.sensible.bash ] && . ~/.sensible.bash
 [ -f /etc/bash_completion ] && ! shopt -oq posix && . /etc/bash_completion
 
@@ -74,7 +76,7 @@ export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
 
-PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[01;33m\]$(git_info)\[\033[01;34m\]\[\033[00m\]\n\$ '
+export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[01;33m\]$(git_info)\[\033[01;34m\]\[\033[00m\]\n\$ '
 eval "$(fzf --bash)"
 
 [ -f ~/.bashrc.local ] && . ~/.bashrc.local
