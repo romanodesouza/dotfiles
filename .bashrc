@@ -1,10 +1,3 @@
-export PATH=$PATH:$HOME/.local/bin
-
-[ -f ~/.sensible.bash ] && . ~/.sensible.bash
-[ -f /etc/bash_completion ] && ! shopt -oq posix && . /etc/bash_completion
-
-set +o noclobber
-
 git_info() {
 	[ -x "$(which git)" ] || return    # git not found
 
@@ -33,50 +26,20 @@ git_info() {
 	printf " $git_branch_symbol$branch$marks "
 }
 
-setup-lang() {
-	case $1 in
-		go)
-			local version=$2
-			local dest=~/opt/go/$version
-			if [ ! -d $dest ]; then
-				mkdir -p $dest
-			fi
-
-			local file=go$version.linux-amd64.tar.gz
-			wget https://go.dev/dl/$file
-			tar -xvf $file -C $dest/
-			rm -f $file
-
-			rm ~/opt/go/activated 2>/dev/null
-			ln -s $dest/go ~/opt/go/activated
-			export GOPATH=~/go
-		;;
-	esac
-}
+export TERM="xterm-256color"
+export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[01;33m\]$(git_info)\[\033[01;34m\]\[\033[00m\]\n\$ '
+export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
+eval "$(mise activate bash)"
+eval "$(fzf --bash)"
 
 alias mount='mount | column -t'
-
-# Remove all containers
 alias dr='docker ps -aq | xargs docker stop | xargs docker rm 2>/dev/null'
-# Remove all <none> images
 alias drn="docker images -a | grep '<none>' | awk '{print \$3}' | xargs docker rmi 2>/dev/null"
-
 alias grep='grep --color=auto'
 alias egrep='egrep --color=auto'
 alias ls='ls --color=auto'
 alias ll='ls -alF'
+alias vim='nvim'
 
-which nvim >/dev/null && alias vim='nvim'
-
-alias python='python3'
-alias pip='pip3'
-
-
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
-
-export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[01;33m\]$(git_info)\[\033[01;34m\]\[\033[00m\]\n\$ '
-eval "$(fzf --bash)"
-
+[ -f /etc/bash_completion ] && ! shopt -oq posix && . /etc/bash_completion
 [ -f ~/.bashrc.local ] && . ~/.bashrc.local

@@ -3,28 +3,23 @@ WSL := $(findstring WSL, $(shell uname -r))
 install-bin:
 	mkdir -p ~/.local/bin || true
 	ln -sf `pwd`/.local/bin/* ~/.local/bin/
-	which git && which nvim || (sudo apt update && sudo apt install -y git neovim)
-
-install-fzf:
-	wget --quiet https://github.com/junegunn/fzf/releases/download/v0.63.0/fzf-0.63.0-linux_amd64.tar.gz -O fzf.tar.gz
-	tar -xvf fzf.tar.gz
-	chmod +x ./fzf
-	mv ./fzf ~/.local/bin/fzf
-	rm fzf.tar.gz
+	curl -fsSL https://mise.run | sh
+	~/.local/bin/mise use -g \
+		neovim@latest \
+		fzf@latest \
+		jq@latest \
+		go@latest \
+		python@latest \
+		node@lts \
+		npm:diff-so-fancy@latest
 
 install-bash:
-	wget --quiet https://raw.githubusercontent.com/mrzool/bash-sensible/refs/heads/master/sensible.bash -O ~/.sensible.bash
 	ln -sf `pwd`/.bashrc ~/.bashrc
 	echo "source ~/.bashrc" > ~/.bash_profile
 	exec bash
 
-install-profile:
-	ln -sf `pwd`/.profile ~/.profile
-
 install-git:
-	wget --quiet https://github.com/so-fancy/diff-so-fancy/releases/download/v1.4.4/diff-so-fancy -O diff-so-fancy
-	chmod +x ./diff-so-fancy
-	mv ./diff-so-fancy ~/.local/bin/diff-so-fancy
+	which git || (sudo apt update && sudo apt install -y git)
 	ln -sf `pwd`/.gitconfig ~/.gitconfig
 
 install-ssh:
@@ -50,11 +45,8 @@ endif
 
 install: \
 	install-bin \
-	install-fzf \
-	install-profile \
 	install-git \
 	install-ssh \
 	install-top \
 	install-nvim \
-	install-vscode \
 	install-bash
