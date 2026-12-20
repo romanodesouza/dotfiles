@@ -1,6 +1,10 @@
 WSL := $(findstring WSL, $(shell uname -r))
 
 install-bin:
+	sudo apt update
+	sudo apt install -y \
+		git \
+		unzip
 	mkdir -p ~/.local/bin || true
 	ln -sf `pwd`/.local/bin/* ~/.local/bin/
 	curl -fsSL https://mise.run | sh
@@ -19,7 +23,6 @@ install-bash:
 	exec bash
 
 install-git:
-	which git || (sudo apt update && sudo apt install -y git)
 	ln -sf `pwd`/.gitconfig ~/.gitconfig
 
 install-ssh:
