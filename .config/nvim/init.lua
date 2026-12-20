@@ -2,7 +2,7 @@
 vim.g.mapleader = ","
 
 -- clipboard behaviour
-vim.opt.clipboard = {"unnamedplus"}
+vim.opt.clipboard = { "unnamedplus" }
 
 -- no backup and swap files
 vim.opt.backup = false
@@ -29,15 +29,6 @@ vim.opt.expandtab = true
 vim.opt.shiftwidth = 2
 vim.opt.tabstop = 2
 
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "make",
-  callback = function()
-    vim.opt_local.expandtab = false
-    vim.opt_local.shiftwidth = 4
-    vim.opt_local.tabstop = 4
-  end,
-})
-
 -- scroll
 vim.opt.scrolloff = 8
 vim.opt.sidescrolloff = 15
@@ -60,12 +51,12 @@ vim.g.netrw_banner = 0
 vim.g.netrw_liststyle = 0
 vim.g.netrw_hide = 0
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = "netrw",
-  callback = function()
-    vim.keymap.set({ "n" }, "o", "<CR>", { silent = true, buffer = true, remap = true })
-    vim.keymap.set({ "n" }, " = ", "<CR>", { silent = true, buffer = true, remap = true })
-    vim.keymap.set({ "n" }, "a", "%", { silent = true, buffer = true, remap = true })
-  end
+	pattern = "netrw",
+	callback = function()
+		vim.keymap.set({ "n" }, "o", "<CR>", { silent = true, buffer = true, remap = true })
+		vim.keymap.set({ "n" }, " = ", "<CR>", { silent = true, buffer = true, remap = true })
+		vim.keymap.set({ "n" }, "a", "%", { silent = true, buffer = true, remap = true })
+	end,
 })
 
 -- keymaps
@@ -90,15 +81,23 @@ vim.keymap.set({ "x" }, "y", "ygv<Esc>", { silent = true })
 -- Load lazy nvim
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not vim.loop.fs_stat(lazypath) then
-  vim.fn.system({
-    "git",
-    "clone",
-    "--filter = blob:none",
-    "https://github.com/folke/lazy.nvim.git",
-    "--branch = stable", -- latest stable release
-    lazypath,
-  })
+	vim.fn.system({
+		"git",
+		"clone",
+		"--filter = blob:none",
+		"https://github.com/folke/lazy.nvim.git",
+		"--branch = stable", -- latest stable release
+		lazypath,
+	})
 end
 vim.opt.rtp:prepend(lazypath)
 
 require("lazy").setup("plugins")
+
+vim.diagnostic.config({
+	signs = false,
+	underline = true,
+	virtual_text = { spacing = 2, prefix = "■" },
+	update_in_insert = false,
+	severity_sort = true,
+})
