@@ -38,6 +38,7 @@ return {
 					},
 				},
 				grep = {
+					cmd = "rg --vimgrep --smart-case --line-number --column",
 					actions = {
 						["ctrl-g"] = false,
 					},
@@ -45,9 +46,9 @@ return {
 			})
 
 			vim.keymap.set({ "n" }, "<C-p>", "<Cmd>FzfLua files header = false<CR>", { silent = true })
-			vim.keymap.set({ "n" }, "<M-b>", "<Cmd>FzfLua buffers<CR>", { silent = true })
-			vim.keymap.set({ "x" }, "<M-s>", "<Cmd>FzfLua grep_visual<CR>", { silent = true })
-			vim.keymap.set({ "n" }, "<M-s>", "<Cmd>FzfLua grep<CR>", { silent = true })
+			vim.keymap.set({ "n" }, "<leader>b", "<Cmd>FzfLua buffers<CR>", { silent = true })
+			vim.keymap.set({ "x" }, "<leader>g", "<Cmd>FzfLua grep_visual<CR>", { silent = true })
+			vim.keymap.set({ "n" }, "<leader>g", "<Cmd>FzfLua grep<CR>", { silent = true })
 		end,
 	},
 

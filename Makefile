@@ -12,6 +12,7 @@ install-bin:
 		neovim@latest \
 		fzf@latest \
 		jq@latest \
+		ripgrep@latest \
 		go@latest \
 		python@latest \
 		node@lts \
