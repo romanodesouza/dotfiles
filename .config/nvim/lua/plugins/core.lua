@@ -65,21 +65,60 @@ return {
 	},
 
 	{
+		"saghen/blink.cmp",
+		version = "1.*",
+		event = "InsertEnter",
+		opts = {
+			keymap = {
+				preset = "default",
+				["<CR>"] = { "accept", "fallback" },
+			},
+			sources = {
+				default = { "lsp" },
+				providers = {
+					lsp = {
+						transform_items = function(_, items)
+							local Snippet = require("blink.cmp.types").CompletionItemKind.Snippet
+							return vim.tbl_filter(function(item)
+								return item.kind ~= Snippet
+							end, items)
+						end,
+					},
+				},
+			},
+			completion = {
+				trigger = {
+					show_on_keyword = true,
+					show_on_trigger_character = true,
+					show_on_blocked_trigger_characters = { " ", "\n", "\t", '"', "'" },
+				},
+				menu = {
+					auto_show = true,
+				},
+			},
+			signature = {
+				enabled = true,
+				window = {
+					show_documentation = false,
+				},
+			},
+		},
+	},
+
+	{
 		"neovim/nvim-lspconfig",
-		dependencies = { "williamboman/mason.nvim", "williamboman/mason-lspconfig.nvim" },
+		dependencies = {
+			"williamboman/mason.nvim",
+			"williamboman/mason-lspconfig.nvim",
+			"saghen/blink.cmp",
+		},
 		opts = { servers = {} },
 		config = function(_, opts)
 			require("mason-lspconfig").setup({ automatic_installation = false })
-			local capabilities = vim.lsp.protocol.make_client_capabilities()
-			local on_attach = function(client, bufnr)
-				if client:supports_method("textDocument/completion") then
-					vim.lsp.completion.enable(true, client.id, bufnr, { autotrigger = true })
-				end
-			end
+			local capabilities = require("blink.cmp").get_lsp_capabilities()
 
 			for name, cfg in pairs(opts.servers or {}) do
 				cfg.capabilities = capabilities
-				cfg.on_attach = on_attach
 				if vim.lsp.config then
 					vim.lsp.config(name, cfg)
 					vim.lsp.enable(name)
