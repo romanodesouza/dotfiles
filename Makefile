@@ -38,6 +38,7 @@ ifeq ("$(wildcard ~/.config/nvim)", "")
 	mkdir -p ~/.config/nvim/lua
 endif
 	ln -sf `pwd`/.config/nvim/init.lua ~/.config/nvim/init.lua
+	ln -sf `pwd`/.config/nvim/lua/plugins ~/.config/nvim/lua/
 
 install-vscode:
 ifneq ("$(WSL)", "WSL")
