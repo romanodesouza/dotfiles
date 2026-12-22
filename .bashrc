@@ -1,3 +1,5 @@
+[ -f /etc/bash_completion ] && ! shopt -oq posix && . /etc/bash_completion
+
 git_info() {
 	[ -x "$(which git)" ] || return    # git not found
 
@@ -41,5 +43,4 @@ alias ls='ls --color=auto'
 alias ll='ls -alF'
 alias vim='nvim'
 
-[ -f /etc/bash_completion ] && ! shopt -oq posix && . /etc/bash_completion
 [ -f ~/.bashrc.local ] && . ~/.bashrc.local
