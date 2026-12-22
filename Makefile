@@ -16,7 +16,8 @@ install-bin:
 		go@latest \
 		python@latest \
 		node@lts \
-		npm:diff-so-fancy@latest
+		npm:diff-so-fancy@latest \
+		rtk@latest
 
 install-bash:
 	ln -sf `pwd`/.bashrc ~/.bashrc

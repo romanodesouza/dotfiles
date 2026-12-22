@@ -33,6 +33,7 @@ export PS1='\[\033[01;32m\]\u@\h\[\033[00m\]:\[\033[01;34m\]\w\[\033[01;33m\]$(g
 export PATH="$HOME/.local/bin:$HOME/.local/share/mise/shims:$PATH"
 eval "$(mise activate bash)"
 eval "$(fzf --bash)"
+[ ! -d "$HOME/.gemini/config/plugins/rtk" ] && command -v rtk >/dev/null && RTK_TELEMETRY_DISABLED=1 rtk init -g --agent antigravity --auto-patch >/dev/null 2>&1
 
 alias mount='mount | column -t'
 alias dr='docker ps -aq | xargs docker stop | xargs docker rm 2>/dev/null'
