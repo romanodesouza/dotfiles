@@ -7,7 +7,15 @@ return {
   },
   {
     "neovim/nvim-lspconfig",
-    opts = { servers = { marksman = {} } },
+    opts = {
+      servers = {
+        marksman = {
+          cmd_env = {
+            DOTNET_SYSTEM_GLOBALIZATION_INVARIANT = "1",
+          },
+        },
+      },
+    },
   },
   {
     "stevearc/conform.nvim",
